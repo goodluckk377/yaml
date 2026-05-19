@@ -1,0 +1,49 @@
+port: 7897
+socks-port: 7898
+allow-lan: true
+mode: Rule
+log-level: info
+ipv6: false
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  nameserver:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
+  fallback:
+    - 8.8.8.8
+    - 1.1.1.1
+  default-nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+  fake-ip-range: 198.18.0.1/16
+  listen: 0.0.0.0:53
+
+proxies:
+  - name: "US Node"
+    type: vmess
+    server: your_server_address
+    port: 443
+    uuid: your_uuid
+    alterId: 0
+    cipher: auto
+    tls: true
+    network: ws
+    ws-path: /your_path
+    ws-headers:
+      Host: your_server_address
+
+proxy-groups:
+  - name: "Auto"
+    type: select
+    proxies:
+      - "US Node"
+
+rules:
+  - DOMAIN-SUFFIX,google.com,Auto
+  - DOMAIN-SUFFIX,youtube.com,Auto
+  - DOMAIN-SUFFIX,openai.com,Auto
+  - GEOIP,CN,DIRECT
+  - MATCH,Auto
